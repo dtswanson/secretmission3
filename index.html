@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MISSION 03: SAP GARDEN</title>
+    <style>
+        :root { --sap-blue: #008fd3; --globetrotter-red: #e11d2d; --success: #00ff41; }
+        body { background-color: #000c18; color: #fff; font-family: 'Courier New', monospace; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 15px; box-sizing: border-box; }
+        #terminal { width: 100%; max-width: 900px; border: 1px solid var(--sap-blue); background: rgba(0, 15, 30, 0.95); padding: 25px; box-shadow: 0 0 40px rgba(0, 143, 211, 0.2); position: relative; }
+        
+        .header { text-align: center; border-bottom: 1px solid var(--sap-blue); padding-bottom: 15px; margin-bottom: 25px; }
+        .header h1 { font-size: 1.3rem; letter-spacing: 3px; color: var(--sap-blue); margin: 0; }
+
+        /* Hacker Grid Interaction */
+        #hacker-grid { text-align: center; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; max-width: 350px; margin: 25px auto; }
+        .node { height: 80px; border: 1px solid #1a3a5a; background: rgba(0, 143, 211, 0.05); display: flex; justify-content: center; align-items: center; cursor: pointer; transition: all 0.2s; font-size: 1.2rem; }
+        .node:hover { background: rgba(0, 143, 211, 0.2); border-color: var(--sap-blue); }
+        .node.active { background: var(--sap-blue); color: #fff; box-shadow: 0 0 15px var(--sap-blue); }
+        .node.error { background: var(--globetrotter-red); border-color: var(--globetrotter-red); }
+
+        /* Final Reveal */
+        #final { display: none; animation: terminalOpen 0.8s forwards; }
+        @keyframes terminalOpen { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+        .logo-box { text-align: center; margin-bottom: 20px; }
+        .logo { width: 280px; max-width: 900%; height: auto; filter: drop-shadow(0 0 15px rgba(255,255,255,0.3)); }
+
+        .intel-report { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; border: 1px solid var(--sap-blue); padding: 20px; background: rgba(255,255,255,0.02); margin-bottom: 20px; }
+        .intel-item { border-left: 3px solid var(--sap-blue); padding-left: 10px; }
+        .intel-item span { display: block; font-size: 0.65rem; color: var(--sap-blue); text-transform: uppercase; font-weight: bold; }
+        .intel-item div { font-size: 1.1rem; margin-top: 3px; }
+
+        .viewer-container { width: 100%; height: 500px; border: 1px solid var(--sap-blue); border-radius: 4px; overflow: hidden; background: #000; }
+        iframe { width: 100%; height: 100%; border: none; }
+    </style>
+</head>
+<body>
+
+<div id="terminal">
+    <div id="hacker-grid">
+        <div class="header">
+            <h1>SECURITY OVERRIDE REQUIRED</h1>
+            <p style="font-size: 0.7rem; color: #5b8fb9; margin-top: 10px;">TARGET: SAP GARDEN MUNICH </p>
+        </div>
+        <p style="font-size: 0.85rem;">Input the correct encryption sequence to unlock the dossier.</p>
+        <div class="grid">
+            <div class="node" onclick="checkNode(this, 1)">01</div>
+            <div class="node" onclick="checkNode(this, 2)">02</div>
+            <div class="node" onclick="checkNode(this, 3)">03</div>
+            <div class="node" onclick="checkNode(this, 4)">04</div>
+            <div class="node" onclick="checkNode(this, 5)">05</div>
+            <div class="node" onclick="checkNode(this, 6)">06</div>
+            <div class="node" onclick="checkNode(this, 7)">07</div>
+            <div class="node" onclick="checkNode(this, 8)">08</div>
+            <div class="node" onclick="checkNode(this, 9)">09</div>
+        </div>
+        <div id="msg" style="height: 20px; font-size: 0.8rem; color: var(--sap-blue);"></div>
+    </div>
+
+    <div id="final">
+        <div class="header" style="border-color: var(--success);">
+            <h1 style="color: var(--success);">ACCESS GRANTED: SAP GARDEN</h1>
+        </div>
+
+        <div class="logo-box">
+            <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Harlem_Globetrotters_Logo.png" alt="Harlem Globetrotters">
+        </div>
+
+        <div class="intel-report">
+            <div class="intel-item"><span>Location</span><div>SAP Garden München</div></div>
+            <div class="intel-item"><span>Date</span><div>02. Mai 2026</div></div>
+            <div class="intel-item"><span>Time</span><div>19:00</div></div>
+            <div class="intel-item"><span>Section</span><div>Rang 013</div></div>
+            <div class="intel-item"><span>Row</span><div>Reihe 16</div></div>
+            <div class="intel-item"><span>Seats</span><div>Platz 11-14</div></div>
+        </div>
+
+        <div class="viewer-container">
+            <iframe src="https://www.sapgarden.com/en/seiten/sap-garden-3d-saalplaene"></iframe>
+        </div>
+
+        <p style="text-align: center; font-size: 0.7rem; margin-top: 15px; color: #444;">PROTOCOL COMPLETE. DISCONNECTING...</p>
+    </div>
+</div>
+
+<script>
+    const sequence = [4, 1, 9, 2];
+    let userSequence = [];
+
+    function checkNode(el, num) {
+        if (el.classList.contains('active')) return;
+
+        if (num === sequence[userSequence.length]) {
+            el.classList.add('active');
+            userSequence.push(num);
+            document.getElementById('msg').innerText = "SEQUENCE VALID...";
+
+            if (userSequence.length === sequence.length) {
+                setTimeout(unlock, 600);
+            }
+        } else {
+            // Wrong node
+            el.classList.add('error');
+            document.getElementById('msg').innerText = "SEQUENCE CORRUPTED. RESETTING...";
+            setTimeout(() => {
+                document.querySelectorAll('.node').forEach(n => {
+                    n.classList.remove('active');
+                    n.classList.remove('error');
+                });
+                userSequence = [];
+            }, 600);
+        }
+    }
+
+    function unlock() {
+        document.getElementById('hacker-grid').style.display = 'none';
+        document.getElementById('final').style.display = 'block';
+        document.getElementById('terminal').style.maxWidth = "1100px";
+    }
+</script>
+
+</body>
+</html>
